@@ -30,6 +30,10 @@ def test_tokenize_drops_stopwords_and_punctuation():
     assert tokenize("What is the deductible, for HOME?") == ["deductible", "home"]
 
 
+def test_tokenize_folds_plurals():
+    assert tokenize("pipes policies glass") == ["pipe", "policy", "glass"]
+
+
 def test_bm25_finds_the_right_section(retriever):
     top = retriever.search("glass breakage deductible", k=1)[0]
     assert top.chunk["id"] == "motor.md#deductible"

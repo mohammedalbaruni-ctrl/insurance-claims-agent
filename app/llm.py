@@ -1,6 +1,6 @@
 """Chat model factory.
 
-Production path: a local model served by Ollama (default qwen3:8b, which
+Production path: a local model served by Ollama (default qwen3.5:4b, which
 supports tool calling). Tests use ScriptedChatModel instead, so CI needs no model.
 """
 from typing import Any

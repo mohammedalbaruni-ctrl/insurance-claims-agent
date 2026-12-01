@@ -1,5 +1,5 @@
 # Runs the API and an Ollama server together.
-# First run: docker compose up -d && docker compose exec ollama ollama pull qwen3:8b
+# First run: docker compose up -d && docker compose exec ollama ollama pull qwen3.5:4b
 services:
   ollama:
     image: ollama/ollama:latest

@@ -7,7 +7,7 @@ Ollama, so it needs no paid API and no data leaves the machine.
 
 The insurer and its policies are **fictional**, written for this project.
 
-Built with LangGraph, LangChain, FastAPI, SQLite and Ollama (Qwen 3).
+Built with LangGraph, LangChain, FastAPI, SQLite and Ollama (Qwen 3.5).
 
 ## What it does
 
@@ -89,18 +89,39 @@ the section that answers it.
 
 | Retriever | hit@3 | MRR |
 |---|---|---|
-| BM25 | 0.85 | 0.754 |
+| BM25, no stemming (first version) | 0.85 | 0.754 |
+| BM25 + plural folding (current) | 0.90 | 0.796 |
 
-The three misses are all vocabulary gaps: "stolen" vs. "theft", "burst pipe" vs.
-"pipes", "leave it empty" vs. "unoccupied". Keyword search can't bridge those; that's
-the case for the embedding retriever (`--embeddings`). A test in CI fails if BM25
-drops below 0.80, so changes to chunking or ranking can't quietly make retrieval
-worse.
+The first version missed "burst pipe" because the policy says "pipes". The agent
+then correctly said it couldn't find an answer instead of making one up, but the
+answer was still wrong, so I added light plural folding. The two remaining misses
+are synonym gaps ("stolen" vs. "theft", "leave it empty" vs. "unoccupied") that
+keyword search can't bridge; that's the case for the embedding retriever
+(`--embeddings`). A test in CI fails if BM25 drops below 0.80, so changes to
+chunking or ranking can't quietly make retrieval worse.
 
 **Agent, end to end** (`python -m scripts.eval_agent`, needs Ollama): 7 cases that
 check whether the agent picked the right tool and whether the answer contains the
 required facts (amounts, statuses), including a refusal case (expired policy) and an
 out-of-scope question.
+
+Results on my laptop (RTX 2060, 6 GB VRAM), December 2026:
+
+| Model | Passed | Typical time per question |
+|---|---|---|
+| Qwen 3.5 4B (Q4_K_M) | 7/7 | ~5 s |
+| Qwen 3.5 9B (Q4_K_M) | 7/7 | ~40 s |
+
+Both models picked the right tool every time. The 9B model doesn't fit in 6 GB of
+VRAM (only 16 of 33 layers on the GPU), so it is about 8x slower for no gain on this
+task; the 4B model is the default. The first question of each run is slower because
+it includes loading the model.
+
+Two things the first run taught me: the retrieval fix above, and that my grader was
+too strict. On the expired-policy case both models answered correctly but phrased
+it differently ("no longer active", "December 31, 2024"), so the check now looks
+for the year rather than an exact phrase. Grading free text with string matching
+is brittle; an LLM-as-judge step would be the next improvement.
 
 ## Tests
 
@@ -109,7 +130,7 @@ pip install ".[dev]"
 pytest -v
 ```
 
-22 tests, no model needed. The agent tests use a scripted model that returns
+23 tests, no model needed. The agent tests use a scripted model that returns
 pre-written replies, which checks the graph wiring (tool routing, memory, error
 handling, auth) deterministically. GitHub Actions runs them on every push.
 
@@ -118,7 +139,7 @@ handling, auth) deterministically. GitHub Actions runs them on every push.
 You need Python 3.11+ and [Ollama](https://ollama.com).
 
 ```bash
-ollama pull qwen3:8b            # chat model with tool calling (qwen3:4b on smaller machines)
+ollama pull qwen3.5:4b          # chat model with tool calling (any Ollama model that supports tools works)
 ollama pull nomic-embed-text    # only for the embedding retriever
 
 pip install ".[dev]"
@@ -137,7 +158,7 @@ curl -X POST localhost:8000/chat \
   -d '{"session_id": "demo", "message": "Is flood covered by the home policy?"}'
 ```
 
-With Docker: `docker compose up -d`, then `docker compose exec ollama ollama pull qwen3:8b`.
+With Docker: `docker compose up -d`, then `docker compose exec ollama ollama pull qwen3.5:4b`.
 
 ## Limitations and next steps
 
