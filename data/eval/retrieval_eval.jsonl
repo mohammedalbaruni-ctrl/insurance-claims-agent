@@ -1,0 +1,20 @@
+{"question": "What is the deductible if my car is stolen?", "expected": "motor.md#deductible"}
+{"question": "How long do I have to report a car theft to the police?", "expected": "motor.md#theft-and-fire"}
+{"question": "Am I covered if I was driving drunk?", "expected": "motor.md#exclusions"}
+{"question": "What documents do I need after a car accident with another vehicle?", "expected": "motor.md#how-to-file-a-claim"}
+{"question": "What happens to my premium after an at-fault accident?", "expected": "motor.md#bonus-malus"}
+{"question": "What is the maximum payout for injuries caused to other people with my car?", "expected": "motor.md#third-party-liability"}
+{"question": "How much does it cost me to replace a broken windscreen glass?", "expected": "motor.md#deductible"}
+{"question": "Is a burst pipe in the kitchen covered?", "expected": "home.md#water-damage"}
+{"question": "Does my home policy cover earthquake damage?", "expected": "home.md#natural-events"}
+{"question": "How much jewellery is covered in my house contents?", "expected": "home.md#buildings-and-contents-cover"}
+{"question": "Is my flat covered if I leave it empty for three months?", "expected": "home.md#exclusions"}
+{"question": "Should I throw away the damaged sofa before the adjuster comes?", "expected": "home.md#how-to-file-a-claim"}
+{"question": "Is damp and condensation in the bathroom covered?", "expected": "home.md#water-damage"}
+{"question": "What is the standard deductible on a home claim?", "expected": "home.md#deductible"}
+{"question": "How much medical cover do I have when travelling outside the EU?", "expected": "travel.md#medical-expenses-abroad"}
+{"question": "My suitcase arrived 15 hours late, what can I claim?", "expected": "travel.md#baggage"}
+{"question": "Can I get a refund if I cancel my trip because my mother is in hospital?", "expected": "travel.md#trip-cancellation"}
+{"question": "Is skiing off-piste covered by travel insurance?", "expected": "travel.md#exclusions"}
+{"question": "What do I need to send for a lost baggage claim?", "expected": "travel.md#how-to-file-a-claim"}
+{"question": "What deductible applies to a travel medical claim?", "expected": "travel.md#deductible"}

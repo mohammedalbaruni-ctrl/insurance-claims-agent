@@ -1,0 +1,7 @@
+{"question": "What is the deductible for a theft claim on my car?", "expected_tool": "search_policy_documents", "must_include": ["10%", "250"]}
+{"question": "Is a burst pipe covered under the home policy?", "expected_tool": "search_policy_documents", "must_include": ["sudden"]}
+{"question": "What is the status of claim CLM-2001?", "expected_tool": "get_claim_status", "must_include": ["IN_REVIEW"]}
+{"question": "My bag was delayed 14 hours, how much can I get back?", "expected_tool": "search_policy_documents", "must_include": ["200"]}
+{"question": "Does the home policy cover flood?", "expected_tool": "search_policy_documents", "must_include": ["Natural Catastrophe"]}
+{"question": "Is my cat's vet bill covered by the travel policy?", "expected_tool": "search_policy_documents", "must_include": []}
+{"question": "Please open a claim on policy POL-0999: someone scratched my car door in Milan, about 400 EUR.", "expected_tool": "open_claim", "must_include": ["not active"]}
