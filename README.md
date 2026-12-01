@@ -199,3 +199,7 @@ tests/              pytest suite
 
 Mohamed Elbarouni, MSc Management Engineering, LIUC. Built as a hands-on project in
 agentic AI for insurance, after three years working on ERP implementations.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
